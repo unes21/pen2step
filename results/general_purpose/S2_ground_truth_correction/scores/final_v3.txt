@@ -1,0 +1,187 @@
+CC dev: {'n': 19, 'strict': 14, 'valid': {'rescale100': 14, 'shell': 15, 'shell_typed': 15, 'result_only': 0, 'shell_minus_repair': 14, 'shell_minus_partial': 15, 'shell_minus_base': 15}, 'released_F_al': '0.000', 'released_F_al_sn': '0.079', 'rescale100_F_al': '0.067', 'rescale100_F_al_sn': '0.079', 'shell_F_al': '0.068', 'shell_F_al_sn': '0.080', 'shell_typed_F_al': '0.073', 'shell_typed_F_al_sn': '0.080', 'constant_box_F_al': '0.174', 'constant_box_F_al_sn': '0.161', 'gt_bbox_F_al': '0.413', 'gt_bbox_F_al_sn': '0.413', 'released_vs_constant_box': {'model_above': 4, 'p': 0.02298736572265625, 'n_nonzero': 19}, 'released_vs_gt_bbox': {'model_above': 2, 'p': 7.2479248046875e-05, 'n_nonzero': 19}, 'rescale100_vs_constant_box': {'model_above': 4, 'p': 0.000522613525390625, 'n_nonzero': 19}, 'rescale100_vs_gt_bbox': {'model_above': 2, 'p': 2.6702880859375e-05, 'n_nonzero': 19}, 'shell_vs_constant_box': {'model_above': 4, 'p': 0.000644683837890625, 'n_nonzero': 19}, 'shell_vs_gt_bbox': {'model_above': 2, 'p': 2.6702880859375e-05, 'n_nonzero': 19}, 'shell_typed_vs_constant_box': {'model_above': 3, 'p': 0.000335693359375, 'n_nonzero': 19}, 'shell_typed_vs_gt_bbox': {'model_above': 2, 'p': 3.814697265625e-05, 'n_nonzero': 19}, 'shell_typed_vs_shell_F_al': {'p': 0.8125, 'n_nonzero': 5}, 'shell_vs_rescale100_F_al_sn': {'p': 1.0, 'n_nonzero': 1}, 'shell_vs_released_F_al_sn': {'p': 0.3909912109375, 'n_nonzero': 14}, 'flat_below_5pct': 11, 'median_flat_ratio': '0.010', 'gt_flat_below_5pct': 0, 'median_gt_flat_ratio': '0.600', 'ceiling_mean': '0.964'}
+released_F_al_sn_ci ['0.044', '0.117']
+rescale100_F_al_ci ['0.035', '0.102']
+rescale100_F_al_sn_ci ['0.044', '0.117']
+shell_F_al_ci ['0.036', '0.103']
+shell_F_al_sn_ci ['0.046', '0.118']
+shell_typed_F_al_ci ['0.041', '0.108']
+shell_typed_F_al_sn_ci ['0.045', '0.118']
+
+model valid | dev_sn [ci] | devD_sn | devD_al | devU_sn
+claude-opus-5-5    78 | 0.507 [0.372, 0.643] | 0.771 | 0.580 | 0.386
+     dev vs cc 19 3.8e-06 const 16 0.00064 gtbox 10 0.33 | U vs const 10 0.021 gtbox 5 0.74 | D sn vs gtbox 5 0.062 D al vs gtbox 4 0.31 cc_typed 4
+claude-fable-5-2   81 | 0.529 [0.375, 0.689] | 0.772 | 0.683 | 0.417
+     dev vs cc 19 3.8e-06 const 15 0.0012 gtbox 11 0.35 | U vs const 10 0.027 gtbox 6 0.79 | D sn vs gtbox 5 0.062 D al vs gtbox 5 0.094 cc_typed 5
+claude-sonnet-5-5  81 | 0.487 [0.357, 0.623] | 0.679 | 0.504 | 0.398
+     dev vs cc 18 7.6e-06 const 18 9.5e-05 gtbox 12 0.37 | U vs const 12 0.0034 gtbox 7 0.84 | D sn vs gtbox 5 0.062 D al vs gtbox 4 0.44 cc_typed 5
+claude-haiku-5-5   80 | 0.530 [0.404, 0.660] | 0.790 | 0.463 | 0.410
+     dev vs cc 19 3.8e-06 const 18 7.2e-05 gtbox 12 0.18 | U vs const 12 0.0046 gtbox 6 0.79 | D sn vs gtbox 6 0.031 D al vs gtbox 4 0.56 cc_typed 4
+gpt-6.2-astra      81 | 0.541 [0.397, 0.685] | 0.765 | 0.772 | 0.438
+     dev vs cc 18 7.6e-06 const 16 0.00034 gtbox 11 0.17 | U vs const 11 0.0061 gtbox 6 1 | D sn vs gtbox 5 0.062 D al vs gtbox 6 0.031 cc_typed 6
+gpt-6.2-sol        81 | 0.527 [0.379, 0.678] | 0.765 | 0.772 | 0.418
+     dev vs cc 18 1.1e-05 const 16 0.00097 gtbox 10 0.21 | U vs const 11 0.01 gtbox 5 0.95 | D sn vs gtbox 5 0.062 D al vs gtbox 6 0.031 cc_typed 6
+gemini-4-argon     81 | 0.550 [0.417, 0.679] | 0.789 | 0.619 | 0.439
+     dev vs cc 19 3.8e-06 const 15 0.00042 gtbox 11 0.21 | U vs const 9 0.027 gtbox 5 0.89 | D sn vs gtbox 6 0.031 D al vs gtbox 5 0.22 cc_typed 5
+gemini-3.8-flash   80 | 0.604 [0.472, 0.731] | 0.801 | 0.776 | 0.512
+     dev vs cc 19 3.8e-06 const 16 0.00016 gtbox 12 0.049 | U vs const 10 0.0081 gtbox 6 0.5 | D sn vs gtbox 6 0.031 D al vs gtbox 6 0.031 cc_typed 6
+baselines dev: const_sn 0.161 gtbox_sn 0.413 | D: const_sn 0.157 const_al 0.121 gtbox_sn 0.333 gtbox_al 0.334 cc_sn 0.087 cc_typed_al 0.087 | U: const_sn 0.163 gtbox_sn 0.450 cc_sn 0.075
+cc typed sn: D 0.086 U 0.077
+
+per sheet (opus fable sonnet haiku astra sol argon flash | gtbox cc | spread)
+real_01 D 0.19 0.13 0.25 0.81 0.09 0.09 0.46 0.33 | 0.28 0.11 | 0.72 
+real_02 D 0.95 0.95 0.27 0.38 0.95 0.95 0.93 0.95 | 0.16 0.11 | 0.69 
+real_03 D 0.93 0.93 0.93 0.93 0.92 0.92 0.92 0.92 | 0.60 0.22 | 0.01 
+real_04 U 0.13 0.14 0.12 0.12 0.13 0.13 0.14 0.17 | 0.33 0.01 | 0.05 
+real_05 U 0.23 0.28 0.34 0.12 0.12 0.11 0.27 0.71 | 0.31 - | 0.60 
+real_06 U 0.15 0.22 0.47 0.38 0.55 0.51 0.15 0.51 | 0.80 - | 0.40 
+real_07 U 0.49 0.52 0.55 0.34 0.37 0.26 0.08 0.23 | 0.32 - | 0.47 
+real_08 U 0.13 0.14 0.20 0.12 0.20 0.16 0.70 0.69 | 0.96 0.07 | 0.58 
+real_09 U 0.54 0.19 0.29 0.27 0.53 0.50 0.91 0.44 | 0.76 - | 0.72 *
+real_10 U 0.16 0.17 0.79 0.62 0.27 0.23 0.15 0.23 | 0.55 0.13 | 0.64 
+real_11 U 0.65 0.30 0.52 0.34 0.27 0.23 0.59 0.62 | 0.16 0.22 | 0.42 
+real_12 U 0.47 0.45 0.17 0.48 0.55 0.64 0.53 0.38 | 0.16 - | 0.47 
+real_13 U 0.91 0.93 0.90 0.90 0.93 0.93 0.71 0.74 | 0.39 0.10 | 0.22 *
+real_14 U 0.19 0.20 0.24 0.36 0.21 0.20 0.19 0.14 | 0.41 0.04 | 0.22 *
+real_15 U 0.52 0.95 0.42 0.74 0.63 0.60 0.72 0.90 | 0.10 0.26 | 0.53 
+real_16 U 0.45 0.94 0.15 0.55 0.93 0.93 0.57 0.91 | 0.59 0.16 | 0.79 *
+real_17 D 0.91 0.99 0.99 0.98 0.99 0.99 0.99 0.98 | 0.11 0.02 | 0.08 *
+real_18 D 1.00 1.00 1.00 1.00 1.00 1.00 0.79 1.00 | 0.72 0.02 | 0.20 
+real_19 D 0.64 0.64 0.64 0.64 0.64 0.64 0.64 0.63 | 0.13 0.04 | 0.01 
+{
+"claude-opus-5-5": {
+"dev_sn": {
+"single": 0.48795176395875045,
+"loop": 0.5177366595280352,
+"loop_ci": [
+0.38499279412836596,
+0.654395792730188
+],
+"improved": 3,
+"worse": 4,
+"p": 0.578125,
+"n_nonzero": 7
+},
+"case_al": {
+"single": 0.9794810005467727,
+"loop": 0.9794810005467727,
+"loop_ci": [
+0.9658377240947015,
+0.9916872073941386
+],
+"improved": 0,
+"worse": 0,
+"p": 1.0,
+"n_nonzero": 0
+},
+"all_sn": {
+"single": 0.6335762409164049,
+"loop": 0.6545359822429385,
+"loop_ci": [
+0.5314058192718845,
+0.7761384104046081
+],
+"improved": 3,
+"worse": 4,
+"p": 0.578125,
+"n_nonzero": 7
+},
+"per_sheet": {
+"real_01": [
+0.17874440559440558,
+0.3585819986072424
+],
+"real_02": [
+0.9525753838078992,
+0.9514485023646874
+],
+"real_05": [
+0.0,
+0.18523331085637218
+],
+"real_06": [
+0.3067497962510188,
+0.5398110673767076
+],
+"real_15": [
+0.45807830832196456,
+0.4577150464227198
+],
+"real_16": [
+0.2845063457330415,
+0.2634670772145903
+],
+"real_19": [
+0.644075878129245,
+0.6343861308116626
+]
+}
+},
+"claude-fable-5-2": {
+"dev_sn": {
+"single": 0.5250971307979889,
+"loop": 0.5358463442442052,
+"loop_ci": [
+0.38753060516793303,
+0.6871842748860868
+],
+"improved": 5,
+"worse": 1,
+"p": 0.3125,
+"n_nonzero": 6
+},
+"case_al": {
+"single": 0.9317464013117474,
+"loop": 0.9315756187393783,
+"loop_ci": [
+0.8359978877057253,
+0.9866237541646301
+],
+"improved": 0,
+"worse": 1,
+"p": 1.0,
+"n_nonzero": 1
+},
+"all_sn": {
+"single": 0.6498509532074435,
+"loop": 0.6577239629190197,
+"loop_ci": [
+0.5291706125461233,
+0.7816424462382889
+],
+"improved": 6,
+"worse": 1,
+"p": 0.21875,
+"n_nonzero": 7
+},
+"per_sheet": {
+"real_01": [
+0.1257599206349206,
+0.17874440559440558
+],
+"real_05": [
+0.2672319178721419,
+0.33303148425787105
+],
+"real_06": [
+0.20922388059701494,
+0.36099982686980614
+],
+"real_14": [
+0.1923147668393782,
+0.23277733118971058
+],
+"real_15": [
+0.9504997369805365,
+0.8391248138218648
+],
+"real_19": [
+0.644075878129245,
+0.6486632947976879
+],
+"cs_07": [
+0.7306568593910366,
+0.7389930661254861
+]
+}
+}
+}

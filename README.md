@@ -16,6 +16,12 @@ below, because the paper reports how those settings produced a misleading baseli
 (`results/replay`, `results/replay_case`, `results/token_control`). The blind shape-class rating by two
 authors is in `results/shape_class_rating`.
 
+> **Ground-truth correction (release v2.1.0):** the ground-truth models of five development sheets
+> (real_09, real_13, real_14, real_16 and real_17) did not represent the drawings and were corrected in
+> `benchmark/real/manifest.jsonl`, `manifest_rescaled.jsonl` and `gt_models.py`. Releases up to v2.0.1
+> contain the earlier models. The general-purpose model runs, the corrected manifest, the v2.0.1 manifest and
+> the scores under both versions are in `results/general_purpose/` (see its README.txt).
+
 > **Status:** releases from v2.0 on accompany the benchmark paper (Zenodo, all versions: 10.5281/zenodo.22670847). The
 > sections below describe the earlier shell pipeline and its reproduction.
 

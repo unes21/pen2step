@@ -96,9 +96,9 @@ result = cq.Workplane("XY").box(100, 100, 10).edges("|Z").fillet(20)
 
 # ── 09: Kare boru (ölçüsüz) ──────────────────────────────────────────────────
 PARTS["09"] = ('''import cadquery as cq
-# Dik kare boru: dış 60x60, iç 40x40, yükseklik 100
-outer = cq.Workplane("XY").box(60, 60, 100)
-result = outer.faces(">Z").workplane().rect(40, 40).cutThruAll()
+# Square tray as drawn: 100 x 100 x 22, blind pocket 70 x 70, 13 deep, open on the top face
+result = (cq.Workplane("XY").box(100, 100, 22)
+          .faces(">Z").workplane().rect(70, 70).cutBlind(-13))
 ''', "square_tube", [])
 
 # ── 10: Eksen delikli silindir / boru (ölçüsüz) ──────────────────────────────
@@ -126,17 +126,18 @@ result = head.faces(">X").workplane().circle(10).extrude(76)
 
 # ── 13: Kısa boru / kalın rondela (ölçüsüz) ──────────────────────────────────
 PARTS["13"] = ('''import cadquery as cq
-# Kısa silindir (rondela): dış d80, yükseklik 30, eksende delik d40
-result = (cq.Workplane("XY").circle(40).extrude(30)
-          .faces(">Z").workplane().hole(40))
+# Bushing as drawn: d80, length 100 (X), through hole d40 on the axis
+result = (cq.Workplane("YZ").circle(40).extrude(100)
+          .faces(">X").workplane().hole(40))
 ''', "washer", [])
 
 # ── 14: Kama yuvalı silindir (ölçüsüz) ───────────────────────────────────────
 PARTS["14"] = ('''import cadquery as cq
-# Dik silindir d60 h80, eksende delik d16, yanında kama yuvası (slot)
+# Dik silindir d60 h80, eksende delik d16; her iki uç yüzünde çap boyunca üçgen (V) çentik: ağız 12, derinlik 12
 s = cq.Workplane("XY").circle(30).extrude(80).faces(">Z").workplane().hole(16)
-key = cq.Workplane("XY").box(12, 40, 80, centered=(True, False, False)).translate((0, 18, 0))
-result = s.cut(key)
+v_top = cq.Workplane("XZ").polyline([(-6, 80), (6, 80), (0, 68)]).close().extrude(40, both=True)
+v_bot = cq.Workplane("XZ").polyline([(-6, 0), (6, 0), (0, 12)]).close().extrude(40, both=True)
+result = s.cut(v_top).cut(v_bot)
 ''', "keyed_cylinder", [])
 
 # ── 15: Flanşlı burç (ölçüsüz) ───────────────────────────────────────────────
@@ -149,18 +150,19 @@ result = body.faces(">X").workplane().hole(24)
 
 # ── 16: Yuvalı çubuk (ölçüsüz) ───────────────────────────────────────────────
 PARTS["16"] = ('''import cadquery as cq
-# Silindir çubuk d50 uzunluk 100 (X), eksende delik d16
-result = (cq.Workplane("YZ").circle(25).extrude(100)
-          .faces(">X").workplane().hole(16))
+# Grooved disc as drawn: d100, width 31, rectangular groove 6 wide and 9 deep on the rim, bore d20
+result = (cq.Workplane("XZ")
+          .polyline([(10,0),(50,0),(50,12.5),(41,12.5),(41,18.5),(50,18.5),(50,31),(10,31)])
+          .close().revolve(360, (0,0,0), (0,1,0)))
 ''', "rod", [])
 
 # ── 17: Koni/huni + delik (mm: 40,30,50,20) ──────────────────────────────────
 PARTS["17"] = ('''import cadquery as cq
-# Kesik koni: büyük d40 → küçük d28, uzunluk 50 (X), eksende delik d16
-cone = (cq.Workplane("YZ").circle(20)
-        .workplane(offset=50).circle(14).loft(combine=True))
-result = cone.faces(">X").workplane().hole(16)
-''', "cone_hole", [16, 20, 30, 40, 50])
+# As drawn: collar d40 x 10, cone d40 -> d20 over 30, neck d20 x 10, total length 50; no bore is drawn
+result = (cq.Workplane("XZ")
+          .polyline([(0,0),(20,0),(20,10),(10,40),(10,50),(0,50)])
+          .close().revolve(360, (0,0,0), (0,1,0)))
+''', "cone_hole", [20, 30, 40, 50])
 
 # ── 18: Rondela / halka (mm: 40,16,6) ────────────────────────────────────────
 PARTS["18"] = ('''import cadquery as cq

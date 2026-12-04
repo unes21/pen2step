@@ -16,7 +16,7 @@ Tohum=42, hedef aralık=[40, 250] mm. Ölçülü 6 parça değişmedi (zaten çi
 | real_10 | tube | hayır | 100.0 | 227.4 | 2.274 |
 | real_11 | stepped_shaft | hayır | 100.0 | 58.3 | 0.583 |
 | real_12 | cap_screw | hayır | 100.0 | 128.6 | 1.286 |
-| real_13 | washer | hayır | 80.0 | 46.3 | 0.578 |
+| real_13 | washer | hayır | 100.0 | 46.3 | 0.463 |
 | real_14 | keyed_cylinder | hayır | 80.0 | 85.9 | 1.074 |
 | real_15 | flanged_bushing | hayır | 80.0 | 146.1 | 1.827 |
 | real_16 | rod | hayır | 100.0 | 45.6 | 0.456 |
