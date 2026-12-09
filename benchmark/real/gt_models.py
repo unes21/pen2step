@@ -99,7 +99,7 @@ PARTS["09"] = ('''import cadquery as cq
 # Square tray as drawn: 100 x 100 x 22, blind pocket 70 x 70, 13 deep, open on the top face
 result = (cq.Workplane("XY").box(100, 100, 22)
           .faces(">Z").workplane().rect(70, 70).cutBlind(-13))
-''', "square_tube", [])
+''', "tray", [])
 
 # ── 10: Eksen delikli silindir / boru (ölçüsüz) ──────────────────────────────
 PARTS["10"] = ('''import cadquery as cq
@@ -129,7 +129,7 @@ PARTS["13"] = ('''import cadquery as cq
 # Bushing as drawn: d80, length 100 (X), through hole d40 on the axis
 result = (cq.Workplane("YZ").circle(40).extrude(100)
           .faces(">X").workplane().hole(40))
-''', "washer", [])
+''', "bushing", [])
 
 # ── 14: Kama yuvalı silindir (ölçüsüz) ───────────────────────────────────────
 PARTS["14"] = ('''import cadquery as cq
@@ -138,7 +138,7 @@ s = cq.Workplane("XY").circle(30).extrude(80).faces(">Z").workplane().hole(16)
 v_top = cq.Workplane("XZ").polyline([(-6, 80), (6, 80), (0, 68)]).close().extrude(40, both=True)
 v_bot = cq.Workplane("XZ").polyline([(-6, 0), (6, 0), (0, 12)]).close().extrude(40, both=True)
 result = s.cut(v_top).cut(v_bot)
-''', "keyed_cylinder", [])
+''', "notched_cylinder", [])
 
 # ── 15: Flanşlı burç (ölçüsüz) ───────────────────────────────────────────────
 PARTS["15"] = ('''import cadquery as cq
@@ -154,7 +154,7 @@ PARTS["16"] = ('''import cadquery as cq
 result = (cq.Workplane("XZ")
           .polyline([(10,0),(50,0),(50,12.5),(41,12.5),(41,18.5),(50,18.5),(50,31),(10,31)])
           .close().revolve(360, (0,0,0), (0,1,0)))
-''', "rod", [])
+''', "grooved_disc", [])
 
 # ── 17: Koni/huni + delik (mm: 40,30,50,20) ──────────────────────────────────
 PARTS["17"] = ('''import cadquery as cq
@@ -162,7 +162,7 @@ PARTS["17"] = ('''import cadquery as cq
 result = (cq.Workplane("XZ")
           .polyline([(0,0),(20,0),(20,10),(10,40),(10,50),(0,50)])
           .close().revolve(360, (0,0,0), (0,1,0)))
-''', "cone_hole", [20, 30, 40, 50])
+''', "collar_cone", [20, 30, 40, 50])
 
 # ── 18: Rondela / halka (mm: 40,16,6) ────────────────────────────────────────
 PARTS["18"] = ('''import cadquery as cq
