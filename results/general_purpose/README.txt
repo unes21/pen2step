@@ -17,3 +17,13 @@ S2_ground_truth_correction/
   rescore_fast.py, final_v3.py, make_figs_v3.py   scripts that produced them
 
 No API keys are contained in any file.
+
+S1_general_purpose_runs/Pen2STEP_GPT_Gemini_Colab.ipynb
+  The Colab notebook with which the OpenAI and Google outputs (ext1, ext2, ext3) were recorded on
+  1 December 2026, kept exactly as it was run; its instructions to the operator are in Turkish. It sends
+  each of the 27 sheets with the official CAD-Coder instruction to gpt-6.2-astra, gpt-6.2-sol,
+  gemini-4-argon and gemini-3.8-flash, three runs each, at provider defaults, and writes the raw answers
+  to JSONL. It does not score. API keys are typed in at run time and are not stored in the notebook.
+  Scoring of all recorded outputs: score_api.py (ground truth of v2.0.1) and, under the corrected
+  ground truth, S2_ground_truth_correction/final_v3.py and the scores in S2_ground_truth_correction/scores;
+  tools/make_tables.py prints the tables of the paper from those scores.
